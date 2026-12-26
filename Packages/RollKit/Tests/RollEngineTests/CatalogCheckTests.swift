@@ -42,10 +42,27 @@ final class CatalogCheckTests: XCTestCase {
         XCTAssertEqual([steps, photos, edits], [2, 1, 1])
     }
 
+    /// A version that changes nothing in the catalog: no step, and every row and edit is compared all the same.
+    func testACatalogOfThisVersion() throws {
+        let file = folder.appendingPathComponent("now.sqlite")
+        let queue = try DatabaseQueue(path: file.path)
+        try Migrations.migrator.migrate(queue)
+        try queue.write { db in
+            try db.execute(sql: """
+                INSERT INTO asset (contentHash, originalName, kind, captureDate, byteSize, remoteID, importedAt)
+                VALUES ('a', 'P1.RW2', 'raw', '2026-12-01 09:00:00.000', 5, 'r1', '2026-12-01 10:00:00.000');
+                INSERT INTO edit (assetID, recipe, updatedAt) VALUES
+                (1, '{"version":2,"light":{"exposure":0.5}}', '2026-12-01 10:00:00.000')
+                """)
+        }
+        try queue.close()
+        let (steps, photos, edits) = try check(file)
+        XCTAssertEqual([steps, photos, edits], [0, 1, 1])
+    }
+
     private func check(_ given: URL) throws -> (steps: Int, photos: Int, edits: Int) {
         let (steps, problems) = try CatalogComparison.problemsOfTheSteps(from: given, in: folder)
         XCTAssertEqual(problems, [])
-        XCTAssertFalse(steps.isEmpty, "this catalog has had the update already")
 
         let file = folder.appendingPathComponent("updated.sqlite")
         try cloneItem(given, to: file)
@@ -66,7 +83,8 @@ final class CatalogCheckTests: XCTestCase {
                 XCTAssertEqual(new[key], value, "edit \(id): \(key)")
             }
         }
-        XCTAssertEqual(try catalog.presets(), [])
+        // Presets came with a step. Without a new step the catalog can have some already.
+        if !steps.isEmpty { XCTAssertEqual(try catalog.presets(), []) }
         return (steps.count, before.photos, before.recipes.count)
     }
 

@@ -139,9 +139,7 @@ struct AISettings: View {
             }
         }
         // The field takes the keyboard only when the keychain answered.
-        .onChange(of: takesKeyboard && model.isLoaded, initial: true) { _, isReady in
-            if isReady { isTyping = true }
-        }
+        .takesFocus($isTyping, when: takesKeyboard && model.isLoaded)
         .onChange(of: model.note) { _, note in
             if let note { AccessibilityNotification.Announcement(note).post() }
         }

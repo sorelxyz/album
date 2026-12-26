@@ -38,7 +38,7 @@ final class AIEditsEngineTests: XCTestCase {
         var hooks = EngineTestHooks(policyFactory: neverPause, idlePoll: .milliseconds(100))
         if let trash { hooks.trashItem = { try trash.trash($0) } }
         let engine = try Engine(
-            config: h.config, keyVault: KeyVault(service: "app.roll.keys.enginetests", useDataProtectionKeychain: false),
+            config: h.config, keyVault: emptyVault,
             destinationFactory: { settings, _ in
                 LocalFolderDestination(id: settings.id, root: URL(fileURLWithPath: settings.path!))
             },

@@ -106,7 +106,7 @@ final class DriveEngineTests: XCTestCase {
         hooks.volumes = drives
         hooks.trashItem = trash
         let engine = try Engine(
-            config: h.config, keyVault: KeyVault(service: "app.roll.keys.enginetests", useDataProtectionKeychain: false),
+            config: h.config, keyVault: emptyVault,
             destinationFactory: factory, clock: clock, watchCards: false, testHooks: hooks)
         engines.append(engine)
         Task { await engine.start() }
@@ -454,7 +454,7 @@ final class DriveEngineTests: XCTestCase {
         let places = h.config.destinations
         h.config.destinations = [places[0]]
         let engine = try Engine(
-            config: h.config, keyVault: KeyVault(service: "app.roll.keys.enginetests", useDataProtectionKeychain: false),
+            config: h.config, keyVault: emptyVault,
             watchCards: false)
         addTeardownBlock { await engine.stop() }
         var message = await refusal(engine, places[1])

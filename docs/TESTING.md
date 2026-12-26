@@ -9,7 +9,7 @@ The names in the examples (`my-album-backup`, `album-remove`, `u123456-sub1`) ar
 
 ## 1. Tools and unit tests
 
-1. Install Xcode 26.3 and open it once to accept the license.
+1. Install Xcode 26.3 or newer and open it once to accept the license.
 2. Run `brew install xcodegen age jq`.
 3. Run `scripts/fetch-fixtures.sh`. It downloads the RW2 test file and makes two short clips.
 4. Run `scripts/test.sh`. All tests pass; the live cloud tests and the end-to-end test are skipped.

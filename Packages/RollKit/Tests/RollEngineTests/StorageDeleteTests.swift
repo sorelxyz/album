@@ -91,7 +91,7 @@ final class StorageDeleteTests: XCTestCase {
         hooks.trashItem = { try trash.trash($0) }
         hooks.removalDestination = { settings, key, secret in removal.connect(settings, key, secret) }
         let engine = try Engine(
-            config: h.config, keyVault: KeyVault(service: "app.roll.keys.enginetests", useDataProtectionKeychain: false),
+            config: h.config, keyVault: emptyVault,
             destinationFactory: { settings, _ in Place(settings, answers) }, clock: clock.now, watchCards: false,
             testHooks: hooks)
         addTeardownBlock { await engine.stop() }

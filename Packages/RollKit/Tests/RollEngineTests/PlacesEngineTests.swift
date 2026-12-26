@@ -55,12 +55,11 @@ final class PlacesEngineTests: XCTestCase {
         let h = try EngineHarness(self)
         h.config.destinations = [DestinationSettings(id: "cold", kind: .local, path: h.cold.path)]
         let engine = try h.makeEngine()
-        let empty = await engine.status().health
-        XCTAssertEqual(empty, .onePlace)
+        // At its start, and after the photos, the engine sends the library data.
+        try await h.wait("the calm state of an empty library") { await engine.status().health == .onePlace }
         let card = try await h.importCard(h.makeCard(names: ["P1000001.RW2"]), into: engine)
         try await h.drain(engine)
-        let health = await engine.status().health
-        XCTAssertEqual(health, .onePlace)
+        try await h.wait("the calm state") { await engine.status().health == .onePlace }
         XCTAssertFalse(regularFiles(under: h.cold).isEmpty, "the backup runs")
         let status = try await XCTUnwrapAsync(await engine.importStatus(cardID: card))
         XCTAssertEqual([status.fullyBackedUp, status.deletableNow], [0, 0])

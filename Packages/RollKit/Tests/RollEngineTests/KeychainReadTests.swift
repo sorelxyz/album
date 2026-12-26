@@ -45,7 +45,7 @@ final class KeychainReadTests: XCTestCase {
         hooks.readSecret = { try keychain.read($0, mayAsk: $1) }
         change(&hooks)
         return try Engine(
-            config: h.config, keyVault: KeyVault(service: "app.roll.keys.enginetests", useDataProtectionKeychain: false),
+            config: h.config, keyVault: emptyVault,
             destinationFactory: { settings, secret in
                 secrets.values.withLock { $0[settings.id] = secret }
                 return LocalFolderDestination(id: settings.id, root: URL(fileURLWithPath: settings.path!))
@@ -167,7 +167,7 @@ final class KeychainReadTests: XCTestCase {
         var hooks = EngineTestHooks(policyFactory: neverPause, idlePoll: .milliseconds(100), keyWorkFactor: 10)
         hooks.readSecret = { (_: String, _: Bool) -> String? in nil }
         let engine = try Engine(
-            config: h.config, keyVault: KeyVault(service: "app.roll.keys.enginetests", useDataProtectionKeychain: false),
+            config: h.config, keyVault: emptyVault,
             destinationFactory: { settings, _ in LocalFolderDestination(id: settings.id, root: URL(fileURLWithPath: settings.path!)) },
             clock: Date.init, watchCards: false, testHooks: hooks)
         await engine.start()

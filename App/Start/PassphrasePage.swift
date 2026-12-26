@@ -158,7 +158,7 @@ private struct OwnPassphraseField: View {
         .padding(.horizontal, 34)
         .frame(maxWidth: 740, minHeight: 80, maxHeight: 80)
         .background(Capsule().fill(Color.rollFill))
-        .onAppear { isFocused = true }
+        .takesFocus($isFocused)
     }
 }
 
