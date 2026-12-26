@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- A File Provider extension must be sandboxed. It reads nothing on disk itself: it asks RollHelper over
+	     XPC (<team>.app.roll.finder, a name in the app group below) and copies the handle it gets back. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>$(TeamIdentifierPrefix)app.roll</string>
+	</array>
+</dict>
+</plist>

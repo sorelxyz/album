@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- The page talks to its own storage only, and runs only its own files. It shows pictures only after it decrypted them. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src blob:; media-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<title>Shared photos</title>
+<link rel="stylesheet" href="share.css">
+<link rel="modulepreload" href="format.js">
+<link rel="modulepreload" href="files.js">
+<link rel="modulepreload" href="viewer.js">
+<link rel="modulepreload" href="words.js">
+<script type="module" src="share.js"></script>
+</head>
+<body>
+<!-- All words come from words.js, except the two sentences for a page whose script does not run. -->
+<div id="page">
+  <main>
+    <header>
+      <h1 id="title" dir="auto"></h1>
+      <p id="count"></p>
+      <p id="dates"></p>
+    </header>
+    <noscript><p class="sentence">Turn on JavaScript to see the photos, because this page decrypts them in your browser.</p></noscript>
+    <p class="sentence late" id="late">The page did not load completely, so reload it.</p>
+    <form id="password" hidden>
+      <div class="field">
+        <input id="typed" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="wrong">
+        <button type="button" class="icon" id="reveal" aria-pressed="false"><svg><use href="#eye"/></svg></button>
+      </div>
+      <button class="pill primary" data-word="open"></button>
+      <p id="wrong" role="alert"></p>
+    </form>
+    <button class="pill primary" id="again" data-word="tryAgain" hidden></button>
+    <ul id="grid" role="list"></ul>
+  </main>
+  <footer data-word="album"></footer>
+</div>
+
+<div id="viewer" role="dialog" aria-modal="true" aria-labelledby="when place" tabindex="-1" hidden>
+  <div class="bar">
+    <button class="icon" id="back" data-label="back"><svg><use href="#chevron"/></svg></button>
+    <p class="caption"><span id="when"></span> <span id="place"></span> <span id="name" dir="auto"></span></p>
+  </div>
+  <div id="stage">
+    <div id="track"></div>
+    <button class="edge" id="previous" data-label="previous"><svg><use href="#chevron"/></svg></button>
+    <button class="edge" id="next" data-label="next"><svg><use href="#chevron"/></svg></button>
+  </div>
+  <div class="downloads">
+    <p id="note" role="alert"></p>
+    <button class="pill primary" id="jpg"><span data-word="downloadJPG"></span></button>
+    <button class="pill" id="raw"><span data-word="downloadRAW"></span></button>
+  </div>
+  <p id="spoken" class="unseen" role="status"></p>
+</div>
+
+<svg class="unseen" aria-hidden="true">
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path class="solid" d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.7"/></symbol>
+</svg>
+</body>
+</html>

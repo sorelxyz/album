@@ -1,0 +1,17 @@
+{
+  "name": "album-share-web-tests",
+  "private": true,
+  "description": "Development only: tests of the share page. Nothing here ships with the app.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "vectors": "node support/make-vectors.mjs",
+    "test:unit": "node --test \"unit/*.test.mjs\"",
+    "test:browser": "playwright test",
+    "test:engine": "playwright test --config playwright.engine.config.mjs",
+    "test": "npm run test:unit && npm run test:browser"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "about": "Test vectors of the share format, version 1. Made by web-tests/support/make-vectors.mjs with Node's own crypto.",
+  "secrets": [
+    {
+      "name": "no password",
+      "linkKey": "01080f161d242b323940474e555c636a71787f868d949ba2a9b0b7bec5ccd3da",
+      "fragment": "AQgPFh0kKzI5QEdOVVxjanF4f4aNlJuiqbC3vsXM09o",
+      "salt": "010a131c252e374049525b646d767f88919aa3acb5bec7d0d9e2ebf4fd060f18",
+      "password": null,
+      "iterations": 600000,
+      "shareKey": "32c3155ebcd8481a12c01fa8736036c398b659b1670b15365fb89a4cf04effb0"
+    },
+    {
+      "name": "password",
+      "linkKey": "010c17222d38434e59646f7a85909ba6b1bcc7d2dde8f3fe09141f2a35404b56",
+      "fragment": "AQwXIi04Q05ZZG96hZCbprG8x9Ld6PP-CRQfKjVAS1Y",
+      "salt": "010e1b2835424f5c697683909daab7c4d1deebf805121f2c394653606d7a8794",
+      "password": "kanu-tobi-lise-mora",
+      "iterations": 600000,
+      "shareKey": "ef7bff40470ef1303be4c35310f7e8afdcf606739685951b5df0f9302cea1701"
+    },
+    {
+      "name": "password with accents",
+      "linkKey": "010e1b2835424f5c697683909daab7c4d1deebf805121f2c394653606d7a8794",
+      "fragment": "AQ4bKDVCT1xpdoOQnaq3xNHe6_gFEh8sOUZTYG16h5Q",
+      "salt": "01101f2e3d4c5b6a798897a6b5c4d3e2f1000f1e2d3c4b5a69788796a5b4c3d2",
+      "password": "Café Ångström 한",
+      "iterations": 600000,
+      "shareKey": "9ca96094b9451141ad02869930475ac46066246243e67ddf5fb0dafc63cb8df1"
+    }
+  ],
+  "files": [
+    {
+      "secret": "no password",
+      "fileID": "00000000000000000000000000000000",
+      "plainBytes": 0,
+      "fileKey": "6617c36126e2e7841aa1dfdee8c02a911aed831255208e92bc1e8a4d3e4f17bc",
+      "storedBytes": 16,
+      "storedSHA256": "dcafe11773de731f1539c8ef401e8081fc3569d24a5707602be40c0188c2125c",
+      "stored": "7b3ac491fa28fde8899743c2184ae151"
+    },
+    {
+      "secret": "no password",
+      "fileID": "0123456789abcdef0123456789abcdef",
+      "plainBytes": 1,
+      "fileKey": "5adad3af6c85a5551f055291cb96d79eb4671c1988840b62cd35133cd99c932f",
+      "storedBytes": 17,
+      "storedSHA256": "c24cae69f0bb42e496dbf65b2fc81b1878da9d86c659224883a8b030f1a27a70",
+      "stored": "eed424c2fd71631d18ff46790528143491"
+    },
+    {
+      "secret": "password",
+      "fileID": "0123456789abcdef0123456789abcdef",
+      "plainBytes": 100,
+      "fileKey": "874b6be4e9ef311ba504a264d70bf456a9ca223147aa0ffb9bccf8848db16b5d",
+      "storedBytes": 116,
+      "storedSHA256": "110dd895e84b412c99d0582b0a1aabc68aae7ce01a69c66ea75e5ed52d58d303",
+      "stored": "60aa82825abf48b08a1891cb9cf3e003638429ebc8ee42f3d5d0fd1244f1e3f8130470efc10bfb9a699e4cf26b51e295b04f85edf7904b99e27034539a48f9a19b91a578fac14072398b699284fb0da43d7c7743fe649ba2bd9119589fb2ed26c4fce5ac7b440856ab6d29fe61bf129e471ae6e3"
+    },
+    {
+      "secret": "password with accents",
+      "fileID": "fedcba9876543210fedcba9876543210",
+      "plainBytes": 100,
+      "fileKey": "bbecc67577e65cc4f975b7ac9b62d6d0b73f94bafb09fe8f74995ecfce10d6e4",
+      "storedBytes": 116,
+      "storedSHA256": "06a075fc2fc4691176f7edbc0c27c3b5e80b355fdeee722a4299f7119694c8a2",
+      "stored": "3c3a490cbaa570076274d2909e9f973c4e6753e0a12f10a255b076ce4d8e83c1b20d2419dd1052bebbf43e2b00632d07ba9769d7afb5ce9df07da7b46c7e36cd380bc52ce981769d5295d5718ffa3387a2907270c64e96b9e0a9a96872eb492f8915c4cdff3ba821c311389a3f85d4d9439daed3"
+    },
+    {
+      "secret": "no password",
+      "fileID": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1",
+      "plainBytes": 1048575,
+      "fileKey": "07cbd8fc7b7e3023556f21c68b37d583884977511879ed8bca267dc4f76a0ec5",
+      "storedBytes": 1048591,
+      "storedSHA256": "b238d96622321d92e0f6dccd8aadc18be4873c4932701ee03780b1fa94b0299e"
+    },
+    {
+      "secret": "no password",
+      "fileID": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2",
+      "plainBytes": 1048576,
+      "fileKey": "4e0324b1e5d3b68abea4d8e3c81bd05936fd55c41ef6161bf2f5f4d4701da065",
+      "storedBytes": 1048592,
+      "storedSHA256": "d06ee18e6d199b6bc367574fc12957bbeb57f0c8405a3bc5c0177d6c2c72e4b4"
+    },
+    {
+      "secret": "no password",
+      "fileID": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa3",
+      "plainBytes": 1048577,
+      "fileKey": "97ad202b4d5992ecb0acb87ab76dc8b52b6c12fe1df346b970f317007b832d61",
+      "storedBytes": 1048609,
+      "storedSHA256": "4292724c5e068a1d70e6ef13733f448f18445f087ad77e14ad3d5e498d74db2d"
+    },
+    {
+      "secret": "password",
+      "fileID": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa4",
+      "plainBytes": 3145733,
+      "fileKey": "8e96c9b3acd690ad72eaa42fa56738c3c6ff38500d13b53573b9526e2692bb4b",
+      "storedBytes": 3145797,
+      "storedSHA256": "a50ccc859db8d2dffded3ba2d736c3b94098fe052b5418a2a8884cae16c38d1e"
+    }
+  ],
+  "list": {
+    "secret": "password",
+    "edition": "0112233445566778899aabbccddeef00",
+    "json": "{\"version\":1,\"title\":\"Zăpadă în București\",\"createdAt\":\"2026-12-24T18:00:00Z\",\"updatedAt\":\"2026-12-24T18:30:00Z\",\"allowsRAW\":true,\"items\":[{\"kind\":\"photo\",\"name\":\"P1055415.jpg\",\"width\":6000,\"height\":4000,\"date\":\"2026-12-19T14:03:22+02:00\",\"preview\":\"0123456789abcdef0123456789abcdef\",\"jpg\":\"1123456789abcdef0123456789abcdef\",\"raw\":\"2123456789abcdef0123456789abcdef\",\"rawName\":\"P1055415.RW2\",\"posterSize\":{\"width\":2048,\"height\":1365},\"bytes\":{\"preview\":700000,\"jpg\":9000000,\"raw\":38865408}}]}",
+    "stored": "0112233445566778899aabbccddeef0074adb0417c567e18e7253f26850fec0522afa6c7e42ff0d4a771a03b1e6b144f7e7cf7009152651517cd9b34c5008ebcb6d19146b68252df6d2a7dc044772d000f643dcc2b2e0dd32e889bc3b41a31d382fe5438d2d052d486816c0e7295697dd398de1dd5af063c666097bb0d8809965c09f757b500aacf986710a794d9742138fc0614e453d7d38f6565b184f2d945a355ba4975c854beacc72d857237fe2b63ed9adc672fdccddf1ef5ccafb0561f6c0b45bb05bdda16257db6abef46c48b9ab7e7e050e6aebef2f807bdeebaa5ce0d36b79354fae0731f1bcfaab316ccffb77f3fff326b975dde4e80593e3d4e0189f694fbc7ba4b39e59a98ccb386bde363b53ad1241fb92ec047f939f4f2b7a46205cc55019b08003b2fdc455abbf90120fdaf1abb766df77292ec0dc4cfac419db884cf2e3fd4577d72d6190ef1ee812a323609f2609f681980ea581203a5bd26e7ae4d8b7600efedfe8c1e6f8914c99f4eb7310e3efc8e5ac6086e1a6c5d6d620908e88a88404ef2a9182922ec82173473fdaf7fff9970d4294b278f5e33e683232e2497c3e2859421df03054a175b69764189502073f8d8f4e75fcd33340917d7fcc5649be3380c7694512504dc6900f0985fb0ac6d2284caf834ca04fcc9aa84289ab19950a8ebdb27d48600cf4f5be96e79949417259ec9c7ec3d46ece8d99b850ea87cde744d8328c7dbacff"
+  }
+}

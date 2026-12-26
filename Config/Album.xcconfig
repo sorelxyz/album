@@ -1,0 +1,11 @@
+// The settings that belong to the person who builds Album, not to the code.
+//
+// DEVELOPMENT_TEAM is the Apple Developer team that signs Release builds. App/Info.plist copies it into the key RollTeamID.
+// A signed Release build registers RollHelper and talks to it over XPC; the helper accepts only the app of the same team.
+// Without a team the engine runs inside the app: good for a look at the code, not for a library that you care about.
+//
+// Put your team in Config/Team.xcconfig (git ignores it):
+//
+//   echo 'DEVELOPMENT_TEAM = ABCDE12345' > Config/Team.xcconfig
+DEVELOPMENT_TEAM =
+#include? "Team.xcconfig"

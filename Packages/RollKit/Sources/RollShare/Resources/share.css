@@ -1,0 +1,190 @@
+/* The look of Album: black and white, flat, the photos are the only colour. Photos have square corners, controls are
+   round. No borders, shadows or gradients. The values are those of Theme.swift. */
+
+:root {
+  color-scheme: light dark;
+  --background: #ffffff;
+  --fill: #ededed;
+  --fill2: #dfdfdf;
+  --done: #bdbdbd;
+  --ink: #161616;
+  --on-ink: #ffffff;
+  --muted: #6e6e6e;
+  --margin: 20px;
+  --row: 44px;
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #171717;
+    --fill: #2a2a2a;
+    --fill2: #383838;
+    --done: #5a5a5a;
+    --ink: #f3f3f3;
+    --on-ink: #161616;
+    --muted: #a0a0a0;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html { background: var(--background); color: var(--ink); }
+html.viewing { overflow: hidden; }
+body { -webkit-font-smoothing: antialiased; }
+
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.solid { fill: currentColor; stroke: none; }
+
+/* Controls */
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: default; }
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.icon { flex: none; display: grid; place-items: center; width: var(--row); height: var(--row); border-radius: 50%; }
+
+.pill {
+  position: relative; overflow: hidden; flex: none; height: var(--row); padding: 0 20px; border-radius: 22px;
+  background: var(--fill); font-weight: 500; white-space: nowrap;
+}
+.pill.primary { background: var(--ink); color: var(--on-ink); }
+
+/* A download fills its own button from the left. */
+.pill[aria-busy="true"] { background: var(--fill2); color: var(--ink); cursor: default; }
+.pill::before {
+  content: ""; position: absolute; inset: 0; background: var(--done);
+  transform: scaleX(var(--part, 0)); transform-origin: left; visibility: hidden;
+}
+.pill[aria-busy="true"]::before { visibility: visible; transition: transform 0.2s linear; }
+.pill span { position: relative; }
+
+@media (hover: hover) {
+  .icon:hover, .pill:hover { background: var(--fill2); }
+  .pill.primary:not([aria-busy="true"]):hover { background: var(--ink); opacity: 0.85; }
+}
+
+/* The album */
+
+#page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; padding: 0 var(--margin); }
+main { flex: 1; }
+
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding: 72px 0 24px; }
+h1 { font-size: clamp(34px, 4.2vw, 60px); line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: anywhere; }
+header p { color: var(--muted); font-variant-numeric: tabular-nums; }
+header p:empty { display: none; }
+
+/* One sentence in the place of the title. */
+[data-look="sentence"] h1, .sentence { max-width: 17em; }
+[data-look="waiting"] h1 { color: var(--muted); animation: appear 0.2s 0.5s both; }
+.sentence { font-size: 20px; line-height: 1.35; }
+.late { animation: appear 0.2s 15s both; }
+@media (scripting: none) { .late { display: none; } }
+@keyframes appear { from { opacity: 0; } }
+
+form { display: flex; flex-wrap: wrap; gap: 8px; max-width: 420px; }
+.field { position: relative; flex: 1; min-width: 200px; }
+/* 16 px: a smaller field makes Safari on the iPhone zoom in. */
+input { width: 100%; height: var(--row); padding: 0 48px 0 16px; border: 0; border-radius: 12px; background: var(--fill); color: inherit; font: inherit; font-size: 16px; }
+input:focus-visible { outline-width: 2px; outline-offset: -2px; }
+input::placeholder { color: var(--muted); opacity: 1; }
+.field .icon { position: absolute; top: 0; right: 2px; color: var(--muted); }
+.field .icon[aria-pressed="true"] { color: var(--ink); }
+#wrong { flex-basis: 100%; min-height: 1.4em; padding: 6px 0 0 16px; }
+form[aria-busy="true"] .pill { opacity: 0.5; }
+
+#grid { position: relative; list-style: none; }
+#grid li { position: absolute; }
+.tile { position: relative; display: block; width: 100%; height: 100%; background: var(--fill); }
+.tile img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.tile img.ready { opacity: 1; transition: opacity 0.25s; }
+.tile:focus-visible { z-index: 1; outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--background); }
+/* Not hidden: it has the focus. */
+.tile.away { opacity: 0; }
+.tile.broken::after { content: ""; position: absolute; top: 50%; left: 50%; width: 28px; height: 2px; margin: -1px 0 0 -14px; background: var(--muted); transform: rotate(-45deg); }
+/* Three dots: the page tries again. */
+.tile.waiting::after { content: ""; position: absolute; top: 50%; left: 50%; width: 20px; margin: -2px 0 0 -10px; border-top: 4px dotted var(--muted); }
+.mark { position: absolute; left: 8px; bottom: 8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #161616; color: #ffffff; }
+.mark svg { width: 18px; height: 18px; }
+
+footer { padding: 40px 0 28px; color: var(--muted); font-weight: 500; }
+
+/* One photo */
+
+#viewer {
+  position: fixed; inset: 0; z-index: 2; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+  background: var(--background); touch-action: pinch-zoom; overscroll-behavior: contain; user-select: none; -webkit-user-select: none;
+}
+/* One finger pages, and moves around a photo that two fingers made larger. */
+#viewer.zoomed { touch-action: auto; }
+.bar { grid-area: 1 / 1; display: flex; align-items: center; gap: 6px; min-width: 0; height: 64px; padding-left: 8px; }
+.caption { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#when { font-weight: 500; }
+#place, #name { color: var(--muted); }
+#when:not(:empty), #place { margin-right: 10px; }
+.downloads { grid-area: 1 / 2; display: flex; align-items: center; gap: 8px; padding: 0 var(--margin) 0 16px; }
+#note { max-width: 360px; padding-right: 8px; text-align: right; text-wrap: balance; line-height: 1.25; }
+
+#stage { position: relative; grid-area: 2 / 1 / auto / -1; overflow: hidden; margin-bottom: 20px; }
+#track { position: absolute; inset: 0; transform: translateX(calc(var(--at, 0) * (-100% - 24px) + var(--drag, 0px))); }
+#track.settling { transition: transform 0.28s cubic-bezier(0.3, 0, 0.1, 1); }
+.slide { position: absolute; top: 0; left: calc(var(--index) * (100% + 24px)); width: 100%; height: 100%; display: grid; place-items: center; container-type: size; }
+.picture {
+  position: relative; display: grid; place-items: center; background: var(--fill); transform-origin: top left;
+  width: min(100cqw, 100cqh * var(--shape), var(--widest)); aspect-ratio: var(--shape);
+}
+.picture > img, .picture > video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.picture > video { background: #000000; outline-offset: -3px; }
+.picture > p { max-width: 20em; padding: 16px; text-align: center; text-wrap: balance; color: var(--muted); }
+
+.play { position: relative; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: #161616; color: #ffffff; font-weight: 500; font-variant-numeric: tabular-nums; }
+.play svg { width: 40px; height: 40px; }
+.play:focus-visible { outline-color: #ffffff; outline-offset: -7px; }
+
+.edge { position: absolute; top: 50%; left: 8px; display: grid; place-items: center; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; background: var(--background); opacity: 0; }
+#next { left: auto; right: 8px; }
+#next svg { transform: scaleX(-1); }
+.edge:disabled { display: none; }
+.edge:focus-visible { opacity: 1; }
+@media (hover: hover) {
+  .edge { transition: opacity 0.15s; }
+  #stage:hover .edge { opacity: 1; }
+  .edge:hover { background: var(--fill2); }
+}
+
+/* No room for the file name beside the date and the downloads. */
+@media (max-width: 960px) { #name { display: none; } }
+
+/* A phone: the photos touch the edges, and the downloads are under the thumb. */
+
+@media (max-width: 640px) {
+  :root { --margin: 16px; }
+  header { padding: 52px 0 18px; }
+  #grid { margin: 0 calc(var(--margin) * -1); }
+  #viewer { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .bar { height: 56px; padding: 0 var(--margin) 0 4px; }
+  .caption { display: flex; flex: 1; justify-content: space-between; }
+  #place { margin-right: 0; }
+  #stage { margin: 0; }
+  .downloads { position: relative; grid-area: 3 / 1; min-height: 72px; padding: 14px var(--margin); }
+  .downloads .pill { flex: 1; }
+  /* Over the photo, so that the photo does not move. */
+  #note { position: absolute; left: 0; right: 0; bottom: 100%; max-width: none; padding: 12px var(--margin) 0; text-align: left; background: var(--background); }
+  #note:empty { display: none; }
+}
+
+@media (max-height: 480px) and (min-width: 641px) {
+  /* A phone on its side. */
+  .bar { height: 52px; }
+  #viewer { padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+  #stage { margin-bottom: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { transition: none !important; }
+}

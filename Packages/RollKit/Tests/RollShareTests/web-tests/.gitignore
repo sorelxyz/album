@@ -1,0 +1,5 @@
+node_modules/
+# The shares that ShareWebFixtureTests writes for the browser tests.
+.shares/
+test-results/
+playwright-report/

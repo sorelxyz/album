@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>app.roll.Roll.Helper</string>
+	<key>BundleProgram</key>
+	<string>Contents/MacOS/RollHelper</string>
+	<key>MachServices</key>
+	<dict>
+		<key>app.roll.Roll.Helper</key>
+		<true/>
+		<!-- The Finder folder's read-only service: <DEVELOPMENT_TEAM>.app.roll.finder, inside the app group
+		     <team>.app.roll (scripts/build-app.sh checks that it matches the team). -->
+		<key>__TEAM__.app.roll.finder</key>
+		<true/>
+	</dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<!-- Seconds between SIGTERM and SIGKILL; without this key, launchd waits 20. The helper can be encoding a video, and a
+	     killed encode can take the video encoder of this Mac with it. An encode ends within a second or two; one that hangs
+	     counts as stalled after 60 seconds (`VideoCopy.Activity`) and ends in order then. The rest is for the engine. -->
+	<key>ExitTimeOut</key>
+	<integer>90</integer>
+	<key>AssociatedBundleIdentifiers</key>
+	<array>
+		<string>app.roll.Roll</string>
+	</array>
+</dict>
+</plist>

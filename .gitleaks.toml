@@ -1,0 +1,19 @@
+# Keys that exist only for the tests. Everything else that looks like a secret is a finding.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Test keys and test vectors"
+paths = [
+    '''Packages/RollKit/Tests/OldCatalogs/m5-library/test-keys\.json$''',
+    '''Packages/RollKit/Tests/RollCryptoTests/AgeTests\.swift$''',
+    '''Packages/RollKit/Tests/RollAITests/OpenRouterTests\.swift$''',
+    '''Packages/RollKit/Tests/RollShareTests/share-vectors\.json$''',
+    '''Packages/RollKit/Tests/RollShareTests/web-tests/''',
+]
+
+[[allowlists]]
+description = "The type of a key, not a key"
+paths = ['''Packages/RollKit/Sources/RollCrypto/AgeKeys\.swift$''']
+regexes = ['''Curve25519\.KeyAgreement''']
+condition = "AND"
