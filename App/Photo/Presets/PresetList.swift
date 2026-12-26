@@ -208,7 +208,7 @@ struct PresetFooter: View {
                 .focused($isTyping)
                 .onSubmit(save)
                 .onExitCommand { presets.isNaming = false }
-                .task { isTyping = true }
+                .takesFocus($isTyping)
                 .help("The name of the new preset")
                 .accessibilityLabel("Name of the preset")
             Button("Save", action: save)

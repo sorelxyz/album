@@ -33,8 +33,7 @@ struct AlbumList: View {
                     .padding(.top, proxy.size.height * 0.16)
             }
         }
-        // In `onAppear` the field does not get the focus when the list has albums.
-        .task { focused = true }
+        .takesFocus($focused)
         .onChange(of: text) { highlighted = nil }
     }
 

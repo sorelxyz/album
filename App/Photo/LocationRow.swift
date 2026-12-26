@@ -42,7 +42,7 @@ struct PhotoLocationRow: View {
                 .accessibilityLabel("Location")
                 .onSubmit { end(saves: true) }
                 .onExitCommand { end(saves: false) }
-                .onAppear { isFocused = true }
+                .takesFocus($isFocused)
                 // A click beside the field keeps what was typed, and so does the way to another photo.
                 .onChange(of: isFocused) { _, isFocused in if !isFocused { end(saves: true) } }
                 .onDisappear { end(saves: true) }

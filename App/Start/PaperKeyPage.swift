@@ -164,7 +164,7 @@ private struct LastGroup: View {
                 }
                 .contentShape(Rectangle())
                 .onTapGesture { isFocused = true }
-                .onAppear { isFocused = true }
+                .takesFocus($isFocused)
                 .help("Type the last six characters from your paper")
         } else {
             Text(text)

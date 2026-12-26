@@ -354,7 +354,7 @@ final class DeleteTests: XCTestCase {
 
     func makeEngine(
         _ h: EngineHarness, clock: @escaping @Sendable () -> Date = Date.init,
-        vault: KeyVault = KeyVault(service: "app.roll.keys.enginetests", useDataProtectionKeychain: false),
+        vault: KeyVault = emptyVault,
         trash: TrashRecorder? = nil, removal: ScriptedRemoval? = nil,
         destination: (@Sendable (DestinationSettings, String?) -> any Destination)? = nil,
         beforePurgeClaim: (@Sendable () async -> Void)? = nil

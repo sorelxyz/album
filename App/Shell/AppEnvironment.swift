@@ -115,6 +115,13 @@ final class AppEnvironment {
     var showsFirstRun = false
     /// The user chose "Set up later": do not show the first run again in this session.
     var firstRunPostponed = false
+
+    /// The first run goes, and does not open again by itself: after a recovery the last answer of the engine can still be "no keys".
+    func endFirstRun() {
+        firstRunPostponed = true
+        showsFirstRun = false
+    }
+
     /// The key setup of the first run and the settings. One model, so an unconfirmed
     /// recovery key survives a change of screen; the window blocks the rail while it shows one.
     let keysSetup: KeysSetupModel

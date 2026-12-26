@@ -31,8 +31,9 @@ work="$(mktemp -d "${TMPDIR:-/tmp}/album-catalog-check.XXXXXX")"
 sqlite3 -readonly "$source" ".backup '$work/catalog.sqlite'"
 ROLL_CATALOG_COPY="$work/catalog.sqlite" "$here/test.sh" --jobs 4 --filter '^RollEngineTests\.CatalogCheckTests/' 2>&1 | tee "$work/output" \
   | grep -E "error:|Catalog check:|Executed" || true
-grep -qE "Executed 2 tests, with 0 failures" "$work/output"
+grep -qE "Executed 3 tests, with 0 failures" "$work/output"
 counts="$(sed -nE 's/^Catalog check: (.*)$/\1/p' "$work/output")"
 [[ -n "$counts" ]]
 passed=1
+[[ "$counts" != 0\ new\ steps* ]] || print -r -- "This version changes nothing in the catalog."
 print -r -- "The check passed: $counts."

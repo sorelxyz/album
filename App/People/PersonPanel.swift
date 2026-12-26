@@ -57,8 +57,7 @@ struct PersonPanel: View {
         .onAppear {
             if prompt.kind == .name { text = prompt.person.name ?? "" }
         }
-        // In `onAppear` the field does not get the focus when the list has people.
-        .task { focused = true }
+        .takesFocus($focused)
         // Nothing is chosen in the whole list, so that Return alone joins nobody.
         .onChange(of: text) { highlighted = text.isEmpty ? nil : 0 }
     }

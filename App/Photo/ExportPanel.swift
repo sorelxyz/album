@@ -197,10 +197,8 @@ private struct PixelField: View {
             .frame(width: 46, height: 22)
             .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color.rollFill2))
             .focused($isFocused)
-            .onAppear {
-                text = String(value)
-                if startsFocused { isFocused = true }
-            }
+            .onAppear { text = String(value) }
+            .takesFocus($isFocused, when: startsFocused)
             .onChange(of: text) { _, new in
                 let digits = String(new.filter(\.isASCII).filter(\.isNumber).prefix(5))
                 if digits != new { text = digits }
@@ -246,9 +244,8 @@ private enum FolderMenu {
         menu.addItem(Item("Choose a folder…") { choose(for: model) })
         // After the click that asked for it, and from the run loop: the app goes on while the menu is open.
         let point = NSEvent.mouseLocation
-        RunLoop.main.perform(inModes: [.common]) {
-            MainActor.assumeIsolated { _ = menu.popUp(positioning: nil, at: point, in: nil) }
-        }
+        let show: @MainActor () -> Void = { _ = menu.popUp(positioning: nil, at: point, in: nil) }
+        RunLoop.main.perform(inModes: [.common]) { MainActor.assumeIsolated(show) }
     }
 
     static func choose(for model: ExportModel) {

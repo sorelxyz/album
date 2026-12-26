@@ -40,7 +40,7 @@ struct CardAlbumList: View {
                     .padding(.top, proxy.size.height * 0.16)
             }
         }
-        .onAppear { focused = true }
+        .takesFocus($focused)
         .onChange(of: text) { highlighted = 0 }
     }
 

@@ -130,7 +130,7 @@ struct ShareSheet: View {
                 Button("Suggest a password") { model.suggestPassword() }.buttonStyle(.roll(small: true, onPanel: true))
             }
         }
-        .onAppear { if model.password.isEmpty { typesPassword = true } }
+        .takesFocus($typesPassword, when: model.password.isEmpty)
     }
 
     // MARK: The link

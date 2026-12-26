@@ -95,7 +95,7 @@ final class RecoveryCenter {
             guard let environment else { return }
             // On a new Mac the app knows only from this whether the user has the paper key.
             if kind != .passphrase || purpose == .newMac { environment.keysSetup.keysWork(withPaperKey: kind != .passphrase) }
-            environment.showsFirstRun = false
+            environment.endFirstRun()
             environment.refreshSetup()
             environment.recovery.refresh()
         }

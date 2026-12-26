@@ -180,7 +180,7 @@ private struct NameField: View {
                     finish(nil)
                     return .handled
                 }
-                .task { focused = true }
+                .takesFocus($focused)
                 .onChange(of: text) {
                     highlighted = nil
                     // The name under the pointer can leave the list.

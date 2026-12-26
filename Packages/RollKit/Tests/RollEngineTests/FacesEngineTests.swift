@@ -35,7 +35,7 @@ private final class FakeEmbedder: FaceEmbedding {
 }
 
 final class FacesEngineTests: XCTestCase {
-    private let keyVault = KeyVault(service: "app.roll.keys.enginetests", useDataProtectionKeychain: false)
+    private let keyVault = emptyVault
 
     private func makeEngine(
         _ harness: EngineHarness, counter: EmbedCounter, start: Bool = true,

@@ -193,8 +193,7 @@ struct FirstRunView: View {
     private func close() {
         guard keys.leave(acknowledgingLoss: false) else { return }
         flow.leave()
-        environment.firstRunPostponed = true
-        environment.showsFirstRun = false
+        environment.endFirstRun()
         if case .settings = environment.route {} else { environment.route = .library(SearchQuery()) }
     }
 }
