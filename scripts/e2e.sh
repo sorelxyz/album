@@ -55,7 +55,9 @@ if ! swift build --build-tests --jobs 3 >"$LOGS/build.log" 2>&1; then
   echo "FAILED: the build (Packages/RollKit/.build/e2e/build.log)"
   exit 1
 fi
-BUNDLE="$(swift build --show-bin-path)/RollKitPackageTests.xctest"
+# Since Xcode 27 each test target has a bundle of its own; before that, one bundle had all of them.
+BUNDLE="$(swift build --show-bin-path)/RollEngineTests.xctest"
+[[ -d "$BUNDLE" ]] || BUNDLE="${BUNDLE:h}/RollKitPackageTests.xctest"
 
 # Every folder of the runs is in here.
 WORK="$(mktemp -d "${${TMPDIR:-/tmp}%/}/album-e2e.XXXXXX")"

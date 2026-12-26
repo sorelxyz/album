@@ -345,7 +345,6 @@ struct SpaceSettings: View {
             await model.load()
             await model.choose(Int(ask).map(SpaceModel.Choice.limit) ?? .other)
         }
-        .onChange(of: model.isTyping) { _, isOpen in isTyping = isOpen }
         .background {
             if let question = model.question {
                 SpaceQuestionAlert(question: question) { isYes in Task { await model.answer(isYes, to: question) } }.id(question)
@@ -370,6 +369,7 @@ struct SpaceSettings: View {
                 .frame(width: 90)
                 .monospacedDigit()
                 .focused($isTyping)
+                .takesFocus($isTyping)
                 .onSubmit { Task { await model.useTyped() } }
                 .accessibilityLabel("Size in GB")
             Text("GB").font(.system(size: 13.5)).foregroundStyle(Color.rollInk)

@@ -76,7 +76,7 @@ with your own key. Don't add a key, and that part stays off.
 
 ## Get it running
 
-There's no download yet, you build it yourself. You need macOS 26 or newer, a Mac with Apple silicon, Xcode 26.3, and
+There's no download yet, you build it yourself. You need macOS 26 or newer, a Mac with Apple silicon, Xcode 26.3 or newer, and
 [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
 
 **To try it,** without an Apple account and in a folder of its own:

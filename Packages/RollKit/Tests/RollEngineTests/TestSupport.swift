@@ -58,6 +58,11 @@ let neverPause: @Sendable (@escaping @Sendable () -> Bool) -> PowerNetworkPolicy
         battery: { BatteryState(onBattery: false, level: 1) })
 }
 
+/// The keychain of a test that saves no key. Its name is new in each run, so nothing of another run is in it: macOS asks the user
+/// before it gives a key that another build of the tests saved, and the test waits for the answer.
+let emptyVault = KeyVault(service: emptyVaultService, useDataProtectionKeychain: false)
+private let emptyVaultService = "app.roll.keys.enginetests.\(UUID().uuidString)"
+
 /// A temporary app-support folder, library, two local destinations (`hot`, `cold`) and card folders.
 final class EngineHarness: @unchecked Sendable {
     let root: URL
@@ -92,6 +97,7 @@ final class EngineHarness: @unchecked Sendable {
         let root = self.root
         testCase.addTeardownBlock { [self] in
             for engine in self.engines { await engine.stop() }
+            DeleteTests.deleteKeychainItems(service: emptyVaultService)
             try? FileManager.default.removeItem(at: root)
         }
     }
@@ -122,7 +128,7 @@ final class EngineHarness: @unchecked Sendable {
     }
 
     func makeEngine(
-        keyVault: KeyVault = KeyVault(service: "app.roll.keys.enginetests", useDataProtectionKeychain: false),
+        keyVault: KeyVault = emptyVault,
         destination: (@Sendable (DestinationSettings, String?) -> any Destination)? = nil,
         clock: @escaping @Sendable () -> Date = Date.init,
         copySinkFactory: (@Sendable (FileHandle) -> any RollIngest.FileSink)? = nil,

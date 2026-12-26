@@ -14,6 +14,8 @@ struct KeyField: View {
     var submit: () -> Void
 
     @State private var isShown = DevLaunchOptions.recoveryState == .paper
+    /// The eye puts another field in the place of this one, and that one takes the keys.
+    @State private var wasSwitched = false
     @FocusState private var isFocused: Bool
 
     var body: some View {
@@ -31,11 +33,12 @@ struct KeyField: View {
         .exactTyping(isFocused)
         .onSubmit(submit)
         .accessibilityLabel(label)
-        .onAppear { if takesKeyboard { isFocused = true } }
+        .takesFocus($isFocused, when: takesKeyboard || wasSwitched, again: isShown)
         .overlay(alignment: .topTrailing) {
             Button {
+                isFocused = false
                 isShown.toggle()
-                isFocused = true
+                wasSwitched = true
             } label: {
                 GlyphIcon(isShown ? .eyeoff : .eye, size: 18)
                     .foregroundStyle(Color.rollMuted)

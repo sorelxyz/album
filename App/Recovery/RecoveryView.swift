@@ -210,7 +210,7 @@ struct RecoveryView: View {
             guard keysModel.restored else { return }
             environment.keysSetup.keysWork(withPaperKey: true)
             environment.refreshSetup()
-            environment.showsFirstRun = false
+            environment.endFirstRun()
             environment.recovery.endFlow()
         }
     }

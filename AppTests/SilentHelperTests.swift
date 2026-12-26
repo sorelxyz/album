@@ -192,6 +192,23 @@ final class SilentHelperTests: XCTestCase {
         try await wait("the first run") { pages() == 1 }
     }
 
+    /// The library just came back, and the last answer of the engine is still the one from before.
+    func testTheFirstRunStaysAwayAfterARecovery() async throws {
+        answer(true, new)
+        app.start()
+        app.helperAnswered = true
+        let controller = MainWindowController(environment: app)
+        try await wait("the first run") { app.showsFirstRun }
+        let keys = KeysStatus(activeMac: .init(isThisMac: true, name: nil))
+        app.recovery.take(RecoveryStatus(phase: .loading), keys: keys, hasKeys: false)
+        app.recovery.take(RecoveryStatus(phase: .fillingIn(done: 1, total: 4)), keys: keys, hasKeys: true)
+        app.recovery.endFlow()
+        try await pause()
+        XCTAssertFalse(app.showsFirstRun)
+        XCTAssertTrue(app.opensFirstRun, "the old answer")
+        withExtendedLifetime(controller) {}
+    }
+
     // MARK: Nothing is sent
 
     private let noAnswer = "Album got no answer from its helper on this Mac. Try again in a moment."

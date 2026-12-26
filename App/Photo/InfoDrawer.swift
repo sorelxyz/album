@@ -279,7 +279,7 @@ private struct AlbumNameField: View {
                 .focused($focused)
                 .onSubmit(submit)
                 .onExitCommand { editing = false }
-                .onAppear { focused = true }
+                .takesFocus($focused)
         } else {
             InfoDrawerButton(title: "Add to album") { editing = true }
         }
